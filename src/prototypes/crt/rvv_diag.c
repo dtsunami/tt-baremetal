@@ -13,7 +13,7 @@ int main(void) {
     size_t vl = __riscv_vsetvl_e16m1(32);
     TELE[8] = 4; TELE[1] = (u32)vl;
 
-    static unsigned short tab[16] = {0,0,1,2,4,6,9,12,16,20,25,30,36,42,49,56};
+    static unsigned short tab[32] = {0,0,1,2,4,6,9,12,16,20,25,30,36,42,49,56};
     vuint16m1_t t = __riscv_vle16_v_u16m1(tab, vl);
     TELE[8] = 5;                                   // vle16 ok
     vuint16m1_t idx = __riscv_vid_v_u16m1(vl);
